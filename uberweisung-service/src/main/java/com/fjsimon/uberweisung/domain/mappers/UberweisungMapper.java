@@ -7,12 +7,14 @@ import com.fjsimon.uberweisung.domain.service.response.GetTransactionResponse;
 import com.fjsimon.uberweisung.domain.service.response.UserResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.Named;
 
 import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface UberweisungMapper {
 
+    @Named("transactionTypeMapper")
     static String transactionTypeMapper(TRANSACTION_TYPE type) {
 
         return type.name();
