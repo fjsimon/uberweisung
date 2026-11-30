@@ -13,38 +13,62 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
-import org.springframework.util.ResourceUtils;
+import org.springframework.core.io.Resource;
 
-import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 
 @Configuration
 @ComponentScan({"com.fjsimon.uberweisung", "com.fjsimon.rates"})
 public class AppConfig {
 
     @Value("${app.file.path}")
-    private String filePath;
+    private Resource filePath;
 
     @Bean
     public Table<String, String, BigDecimal> referenceRates() {
 
-        CSVReader reader;
-        ImmutableTable.Builder<String, String, BigDecimal> builder = ImmutableTable.builder();
+        ImmutableTable.Builder<String, String, BigDecimal> builder =
+                ImmutableTable.builder();
+
         try {
-            String path = ResourceUtils.getFile(filePath).getAbsolutePath();
-            reader = new CSVReader(new FileReader(path));
-            String[] currencies = reader.readNext();
-            String[] line;
-            while ((line = reader.readNext()) != null) {
-                String date = line[0];
-                for (int i = 1; i < line.length - 1; i++) {
-                    BigDecimal value = "N/A".equals(line[i]) ? BigDecimal.ZERO : new BigDecimal(line[i]);
-                    builder.put(date, currencies[i], value);
+
+            try (CSVReader reader = new CSVReader(
+                    new InputStreamReader(
+                            filePath.getInputStream(),
+                            StandardCharsets.UTF_8))) {
+
+                String[] currencies = reader.readNext();
+                String[] line;
+
+                while ((line = reader.readNext()) != null) {
+
+                    String date = line[0];
+
+                    // EUR is the implicit base currency
+                    builder.put(date, "EUR", BigDecimal.ONE);
+
+                    for (int i = 1; i < line.length; i++) {
+
+                        String currency = currencies[i];
+                        String value = line[i].trim();
+
+                        // Skip unavailable rates
+                        if (value.isEmpty() || "N/A".equalsIgnoreCase(value)) {
+                            continue;
+                        }
+
+                        builder.put(date, currency, new BigDecimal(value));
+                    }
                 }
             }
-        } catch (IOException e) {
-            e.printStackTrace();
+
+        } catch (IOException  e) {
+            throw new IllegalStateException(
+                    "Unable to load ECB reference rates", e
+            );
         }
 
         return builder.build();
