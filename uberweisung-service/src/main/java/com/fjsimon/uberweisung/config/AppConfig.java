@@ -5,12 +5,11 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.fjsimon.uberweisung.controller.UberweisungController;
 import com.google.common.collect.ImmutableTable;
 import com.google.common.collect.Table;
 import com.opencsv.CSVReader;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -26,11 +25,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
+@Slf4j
 @Configuration
 @ComponentScan({"com.fjsimon.uberweisung", "com.fjsimon.rates"})
 public class AppConfig {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(AppConfig.class);
 
     @Value("${exchange.rates.ecb.historical.api.enabled:false}")
     private boolean ecbHistoricalApiEnabled;
@@ -66,7 +64,7 @@ public class AppConfig {
 
     private Table<String, String, BigDecimal> referenceRatesLocal() {
 
-        LOGGER.info("referenceRatesLocal");
+        log.info("referenceRatesLocal");
 
         ImmutableTable.Builder<String, String, BigDecimal> builder = ImmutableTable.builder();
 
@@ -113,7 +111,7 @@ public class AppConfig {
 
     private Table<String, String, BigDecimal> referenceRatesRemote() {
 
-        LOGGER.info("referenceRatesRemote");
+        log.info("referenceRatesRemote");
 
         ImmutableTable.Builder<String, String, BigDecimal> builder = ImmutableTable.builder();
 
