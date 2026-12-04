@@ -7,8 +7,7 @@ import com.fjsimon.uberweisung.repository.UserRepository;
 import com.fjsimon.uberweisung.security.JwtProvider;
 import com.fjsimon.uberweisung.service.UserService;
 import lombok.AllArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.AuthenticationException;
@@ -18,11 +17,10 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+@Slf4j
 @Service
 @AllArgsConstructor
 public class UserServiceImpl implements UserService {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(UserServiceImpl.class);
 
     private final UserRepository userRepository;
 
@@ -43,7 +41,7 @@ public class UserServiceImpl implements UserService {
      * @return Optional of the Java Web Token, empty otherwise
      */
     public Optional<String> signin(String username, String password) {
-        LOGGER.info("New user attempting to sign in");
+        log.info("New user attempting to sign in");
         Optional<String> token = Optional.empty();
         Optional<User> user = userRepository.findByUsername(username);
         if (user.isPresent()) {
@@ -51,7 +49,7 @@ public class UserServiceImpl implements UserService {
                 authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
                 token = Optional.of(jwtProvider.createToken(username, user.get().getRoles()));
             } catch (AuthenticationException e){
-                LOGGER.info("Log in failed for user {}", username);
+                log.info("Log in failed for user {}", username);
             }
         }
         return token;
@@ -67,7 +65,7 @@ public class UserServiceImpl implements UserService {
      * @return Optional of user, empty if the user already exists.
      */
     public Optional<User> signup(String username, String password, String firstName, String lastName) {
-        LOGGER.info("New user attempting to sign in");
+        log.info("New user attempting to sign in");
         Optional<User> user = Optional.empty();
         if (!userRepository.findByUsername(username).isPresent()) {
             Optional<Role> role = roleRepository.findByRoleName("ROLE_USER");

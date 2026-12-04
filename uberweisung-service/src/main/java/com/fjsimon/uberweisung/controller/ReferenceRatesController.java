@@ -7,8 +7,7 @@ import com.fjsimon.uberweisung.validation.BigDecimalFormat;
 import com.fjsimon.uberweisung.validation.CurrencyCheck;
 import com.fjsimon.uberweisung.validation.DateFormat;
 import com.google.common.collect.Table;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
@@ -19,13 +18,11 @@ import java.math.MathContext;
 import java.time.LocalDate;
 import java.util.*;
 
-
+@Slf4j
 @Validated
 @RestController
 @RequestMapping("/reference/rates")
 public class ReferenceRatesController {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(ReferenceRatesController.class);
 
     @Autowired
     private Table<String, String, BigDecimal> referenceRates;
@@ -40,7 +37,7 @@ public class ReferenceRatesController {
     @ResponseBody
     public Map<String, BigDecimal> references(@DateFormat @RequestParam(value="date") String date) {
 
-        LOGGER.info(String.format("GET /reference/rates?date=%s", date));
+        log.info(String.format("GET /reference/rates?date=%s", date));
 
         return referenceRates.row(date);
     }
@@ -58,7 +55,7 @@ public class ReferenceRatesController {
                               @CurrencyCheck @RequestParam(value="target") String target,
                               @BigDecimalFormat @RequestParam(value="amount") String amount) {
 
-        LOGGER.info(String.format("GET /reference/rates/convert?date=%s&source=%s&target=%s&amount=%s",
+        log.info(String.format("GET /reference/rates/convert?date=%s&source=%s&target=%s&amount=%s",
                 date, source, target, amount));
 
         Map<String, BigDecimal> map = referenceRates.row(date);
@@ -83,7 +80,7 @@ public class ReferenceRatesController {
                       @DateFormat @RequestParam(value="end") String end,
                       @CurrencyCheck @RequestParam(value="currency") String currency) {
 
-        LOGGER.info(String.format("GET /reference/rates/maximum?start=%s&end=%s&currency=%s",
+        log.info(String.format("GET /reference/rates/maximum?start=%s&end=%s&currency=%s",
                 start, end, currency));
 
         Map<String, BigDecimal> map = referenceRates.column(currency);
@@ -106,7 +103,7 @@ public class ReferenceRatesController {
                       @DateFormat @RequestParam(value="end") String end,
                       @CurrencyCheck @RequestParam(value="currency") String currency) {
 
-        LOGGER.info(String.format("GET /reference/rates/average?start=%s&end=%s&currency=%s",
+        log.info(String.format("GET /reference/rates/average?start=%s&end=%s&currency=%s",
                 start, end, currency));
 
         Map<String, BigDecimal> map = referenceRates.column(currency);
@@ -126,7 +123,7 @@ public class ReferenceRatesController {
     @ResponseBody
     public ReferenceRatesResponse referenceRatesDaily() throws JsonProcessingException {
 
-        LOGGER.info(String.format("GET /reference/rates/daily"));
+        log.info(String.format("GET /reference/rates/daily"));
 
         Optional<ReferenceRatesResponse> response = ratesClient.retrieveRates();
 

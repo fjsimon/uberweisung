@@ -6,8 +6,7 @@ import com.fjsimon.uberweisung.domain.service.request.LoginRequest;
 import com.fjsimon.uberweisung.domain.service.response.UserResponse;
 import com.fjsimon.uberweisung.service.impl.UserServiceImpl;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -16,12 +15,11 @@ import org.springframework.web.client.HttpServerErrorException;
 import javax.validation.Valid;
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/users")
 @RequiredArgsConstructor
 public class UserController {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(UserController.class);
 
     private final UserServiceImpl userService;
 
@@ -30,7 +28,7 @@ public class UserController {
     @PostMapping("/signin")
     public String login(@RequestBody @Valid LoginRequest loginRequest) {
 
-        LOGGER.info("POST login");
+        log.info("POST login");
 
         return userService.signin(loginRequest.getUsername(), loginRequest.getPassword())
                 .orElseThrow(()-> new HttpServerErrorException(HttpStatus.FORBIDDEN, "Login Failed"));
@@ -41,7 +39,7 @@ public class UserController {
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse signup(@RequestBody @Valid LoginRequest loginRequest) {
 
-        LOGGER.info("POST signup");
+        log.info("POST signup");
 
         return mapper.map(userService.signup(loginRequest.getUsername(), loginRequest.getPassword(),
                 loginRequest.getFirstName(), loginRequest.getLastName())
@@ -52,7 +50,7 @@ public class UserController {
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public List<User> getAllUsers() {
 
-        LOGGER.info("GET getAllUsers");
+        log.info("GET getAllUsers");
 
         return userService.getAll();
     }

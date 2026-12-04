@@ -6,8 +6,7 @@ import com.fjsimon.uberweisung.domain.service.response.CreateTransactionResponse
 import com.fjsimon.uberweisung.domain.service.response.GetTransactionResponse;
 import com.fjsimon.uberweisung.service.UberweisungService;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -15,12 +14,11 @@ import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/uberweisung")
 @RequiredArgsConstructor
 public class UberweisungController {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(UberweisungController.class);
 
     private final UberweisungService uberweisungService;
 
@@ -32,7 +30,7 @@ public class UberweisungController {
     @ResponseBody
     public List<GetTransactionResponse> getTransactionsByWalletId(@PathVariable("walletId") int walletId, Principal principal) {
 
-        LOGGER.info("getTransactionsByWalletId");
+        log.info("getTransactionsByWalletId");
 
         GetTransactionsRequest getTransactionsRequest = GetTransactionsRequest.
                 builder().username(principal.getName()).walletId(walletId).build();
@@ -48,7 +46,7 @@ public class UberweisungController {
     @ResponseBody
     public String getGlobalId(Principal principal) {
 
-        LOGGER.info("getGlobalId");
+        log.info("getGlobalId");
 
         return uberweisungService.generateGlobalId();
     }
@@ -62,7 +60,7 @@ public class UberweisungController {
     public CreateTransactionResponse createWalletTransaction(@PathVariable("walletId") int walletId,
                                                              @RequestBody CreateTransactionRequest createTransactionRequest) {
 
-        LOGGER.info("createWalletTransaction");
+        log.info("createWalletTransaction");
 
         createTransactionRequest.setWalletId(walletId);
         return uberweisungService.createTransaction(createTransactionRequest);

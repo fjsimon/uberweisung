@@ -1,7 +1,6 @@
 package com.fjsimon.uberweisung.security;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.preauth.PreAuthenticatedAuthenticationToken;
 import org.springframework.web.filter.GenericFilterBean;
@@ -14,8 +13,9 @@ import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.util.Optional;
 
+@Slf4j
 public class JwtTokenFilter extends GenericFilterBean {
-    private static final Logger LOGGER = LoggerFactory.getLogger(JwtTokenFilter.class);
+
     private static final String BEARER = "Bearer";
 
     private TransferreUserDetailsService userDetailsService;
@@ -37,7 +37,7 @@ public class JwtTokenFilter extends GenericFilterBean {
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain filterChain)
             throws IOException, ServletException {
-        LOGGER.info("Process request to check for a JSON Web Token ");
+        log.info("Process request to check for a JSON Web Token ");
         //Check for Authorization:Bearer JWT
         String headerValue = ((HttpServletRequest)req).getHeader("Authorization");
         getBearerToken(headerValue).ifPresent(token-> {
