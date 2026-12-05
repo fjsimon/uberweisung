@@ -72,3 +72,60 @@ http://localhost:8080/reference/rates/average?start=2010-09-10&end=2020-09-14&cu
 http://localhost:8080/reference/rates/daily
 ```
 
+## curl:
+
+```
+curl -X POST "http://localhost:8088/users/signin" \
+-H "Content-Type: application/json" -d '{
+"username": "username",
+"password": "password"
+}'
+```
+
+```
+curl -X GET http://localhost:8088/wallets \
+-H "Content-Type: application/json" \
+-H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInJvbGVzIjpbeyJhdXRob3JpdHkiOiJST0xFX0FETUlOIn1dLCJpYXQiOjE3OTU3ODU1NzYsImV4cCI6MTc5NTc4NjE3Nn0.O-l02QDqj_7kOMK675GllfZJgH_FAbhnvopVrxUyR7o"
+```
+
+```
+curl -X GET http://localhost:8088/uberweisung/account/1/transactions \
+-H "Content-Type: application/json" \
+-H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInJvbGVzIjpbeyJhdXRob3JpdHkiOiJST0xFX0FETUlOIn1dLCJpYXQiOjE3OTYzODAwNDAsImV4cCI6MTc5NjM4MDY0MH0.cDbZpYjXXJGRp4b22T55orFaB5jNnhf-TbG8yA-QTdU" | jq .
+```
+
+```
+curl -X GET "http://localhost:8088/reference/rates/daily"  \
+-H "Accept: application/json" | jq .
+```
+
+```
+curl -X GET "http://localhost:8088/reference/rates?date=2020-09-10" \
+-H "Accept: application/json" | jq .
+```
+
+```
+curl -X GET "http://localhost:8088/reference/rates/convert?date=2013-01-21&source=EUR&target=GBP&amount=1000" \
+-H "Accept: application/json" | jq .
+```
+
+```
+curl -X GET "http://localhost:8088/reference/rates/convert?date=2018-01-19&source=EUR&target=GBP&amount=1000" \
+-H "Accept: application/json" | jq .
+```
+
+```
+curl -X GET "http://localhost:8088/reference/rates/convert?date=2020-01-21&source=EUR&target=GBP&amount=1000" \
+-H "Accept: application/json" | jq .
+```
+
+```
+curl -X GET "http://localhost:8088/reference/rates/convert?date=2026-01-21&source=EUR&target=GBP&amount=1000" \
+-H "Accept: application/json" | jq .
+```
+
+```
+curl -s \
+"http://localhost:8088/reference/rates/convert?date=2020-09-14&source=JPY&target=DKK&amount=1000" \
+-H "Accept: application/json" | jq .
+```
