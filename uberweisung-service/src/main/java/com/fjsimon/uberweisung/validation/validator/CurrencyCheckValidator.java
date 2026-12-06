@@ -13,7 +13,10 @@ public class CurrencyCheckValidator implements ConstraintValidator<CurrencyCheck
     private Table<String, String, BigDecimal> referenceRates;
 
     @Override
-    public void initialize(CurrencyCheck constraintAnnotation) {}
+    public void initialize(CurrencyCheck constraintAnnotation) {
+
+        ConstraintValidator.super.initialize(constraintAnnotation);
+    }
 
     @Override
     public boolean isValid(String currency, ConstraintValidatorContext constraintValidatorContext) {

@@ -23,6 +23,7 @@ public class CheckOwnershipGetValidator implements ConstraintValidator<CheckOwne
 
     @Override
     public void initialize(CheckOwnershipGet constraintAnnotation) {
+
         this.annotation = constraintAnnotation;
     }
 

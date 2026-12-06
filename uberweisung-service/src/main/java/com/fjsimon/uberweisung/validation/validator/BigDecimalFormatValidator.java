@@ -11,6 +11,7 @@ public class BigDecimalFormatValidator implements ConstraintValidator<BigDecimal
     @Override
     public void initialize(BigDecimalFormat constraintAnnotation) {
 
+        ConstraintValidator.super.initialize(constraintAnnotation);
     }
 
     @Override

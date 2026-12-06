@@ -29,6 +29,7 @@ public class CheckCreateTransactionValidator implements ConstraintValidator<Chec
 
     @Override
     public void initialize(CheckCreateTransaction constraintAnnotation) {
+
         this.annotation = constraintAnnotation;
     }
 

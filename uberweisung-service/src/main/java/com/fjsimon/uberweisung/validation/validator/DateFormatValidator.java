@@ -12,6 +12,7 @@ public class DateFormatValidator implements ConstraintValidator<DateFormat, Stri
     @Override
     public void initialize(DateFormat constraintAnnotation) {
 
+        ConstraintValidator.super.initialize(constraintAnnotation);
     }
 
     @Override
