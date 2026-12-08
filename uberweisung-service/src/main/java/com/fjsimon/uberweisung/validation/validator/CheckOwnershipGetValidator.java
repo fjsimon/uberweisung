@@ -32,6 +32,6 @@ public class CheckOwnershipGetValidator implements ConstraintValidator<CheckOwne
 
         Optional<Wallet> wallet = walletRepository.findById(request.getWalletId());
         Optional<User> user = userRepository.findByUsername(request.getUsername());
-        return wallet.isPresent() && user.isPresent() ? wallet.get().getUserId().equals(user.get().getId()) : false;
+        return wallet.isPresent() && user.isPresent() && wallet.get().getUserId().equals(user.get().getId());
     }
 }

@@ -72,7 +72,7 @@ public class CheckCreateTransactionValidator implements ConstraintValidator<Chec
 
     private boolean checkOwnership(Optional<Wallet> wallet, Optional<User> user) {
 
-        return (wallet.isPresent() && user.isPresent()) ? wallet.get().getUserId().equals(user.get().getId()) : false;
+        return wallet.isPresent() && user.isPresent() && wallet.get().getUserId().equals(user.get().getId());
     }
 
 //    private boolean checkGlobalId(CreateTransactionRequest request, Optional<Wallet> wallet) {
